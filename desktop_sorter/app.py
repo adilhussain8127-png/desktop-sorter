@@ -2,6 +2,7 @@
 import ctypes
 import os
 import tkinter as tk
+from pathlib import Path
 from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
@@ -14,6 +15,11 @@ class App(tk.Tk):
         super().__init__()
         self.desktop = desktop_path()
         self.title("Desktop Sorter")
+        if os.name == "nt":
+            try:
+                self.iconbitmap(default=str(Path(__file__).with_name("icon.ico")))
+            except tk.TclError:
+                pass        # a missing icon should never stop the app
         scale = self.winfo_fpixels("1i") / 96
         self.geometry(f"{int(860 * scale)}x{int(680 * scale)}")
         self.minsize(int(640 * scale), int(420 * scale))
@@ -188,6 +194,8 @@ def main():
     if os.name == "nt":
         try:
             ctypes.windll.shcore.SetProcessDpiAwareness(1)
+            # Gives the app its own taskbar icon instead of Python's.
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("DesktopSorter")
         except (AttributeError, OSError):
             pass
     App().mainloop()

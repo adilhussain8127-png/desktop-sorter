@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install pyinstaller
-      - run: pyinstaller --onefile --windowed --name DesktopSorter "Desktop Sorter.pyw"
+      - run: pyinstaller --onefile --windowed --name DesktopSorter --icon desktop_sorter/icon.ico --add-data "desktop_sorter/icon.ico;desktop_sorter" "Desktop Sorter.pyw"
       - run: gh release create $env:GITHUB_REF_NAME dist/DesktopSorter.exe --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

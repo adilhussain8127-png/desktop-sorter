@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="96" alt="Desktop Sorter icon">
+
 # Desktop Sorter
 
 Tidies a cluttered Windows desktop into folders, shows you the plan first, and can undo every sort.
